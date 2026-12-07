@@ -14,7 +14,7 @@ então você pode começar no Nível 1 e evoluir depois sem migrar notas.
 ## Nível 2 · Plugin Nativo do Antigravity (Recomendado)
 1. Instale o plugin em um comando:
    ```bash
-   agy plugin install https://github.com/segundo-cerebro-concurseiro/segundo-cerebro-concurseiro
+   agy plugin install https://github.com/saintclaire-ai/segundo-cerebro-concurseiro
    ```
    *(Alternativa isolada por pasta: clone o repositório em `.agents/plugins/segundo-cerebro-concurseiro/`.)*
 2. Abra a pasta vazia do seu futuro OS e rode `/setup-concurseiro`.

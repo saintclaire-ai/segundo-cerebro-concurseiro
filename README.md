@@ -11,7 +11,7 @@ ou **Multi-Edital**, com módulos opcionais de fase (`discursiva`, `oral`, `taf`
 
 1. **Plugin Nativo do Google Antigravity (`agy`):**
    ```bash
-   agy plugin install https://github.com/segundo-cerebro-concurseiro/segundo-cerebro-concurseiro
+   agy plugin install https://github.com/saintclaire-ai/segundo-cerebro-concurseiro
    ```
    Instala as 8 skills (`/setup-concurseiro` + 7 skills de estudo ativo), os 3 subagentes
    especializados (`examinador-socratico`, `curador-deterministico`, `estrategista-edital`), a
