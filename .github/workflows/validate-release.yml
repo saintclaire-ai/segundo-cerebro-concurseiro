@@ -1,0 +1,34 @@
+name: Validate Public Release and Agy Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Public security and leak audit (fail-closed)
+        run: |
+          python starter-kit/bin/brain.py --root . --config starter-kit/bin/brain-config.example.json doctor --audit-public --json
+
+      - name: Check ASCII box-drawing prohibition
+        run: |
+          python -c "import pathlib, re, sys; r=re.compile(r'[\u2500-\u257F]'); bad=[p.as_posix() for p in pathlib.Path('.').rglob('*.md') if '.git' not in p.parts and r.search(p.read_text(encoding='utf-8', errors='replace'))]; print(bad); sys.exit(1 if bad else 0)"
+
+      - name: Validate native Antigravity plugin (when agy CLI is available)
+        run: |
+          if command -v agy >/dev/null 2>&1; then
+            agy plugin validate --strict .
+          else
+            echo "agy CLI nao instalado no runner; validar localmente com: agy plugin validate --strict ."
+          fi

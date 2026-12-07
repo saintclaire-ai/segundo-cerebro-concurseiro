@@ -1,0 +1,151 @@
+{
+  "_comentario": "Configuracao v2.1 do brain.py. Preenchida na construcao do OS a partir da entrevista. Agnóstica de carreira: ajuste entidades[], areas e tipos conforme o seu OS.",
+  "schema_version": 2,
+  "idioma": "pt-BR",
+  "roteador_nome": "AGENTS.md",
+
+  "paths": {
+    "prioridades": "memory/PRIORIDADES.md",
+    "diario_dir": "memory/diario",
+    "inbox_dir": "inbox",
+    "parar_prioridades_em": "^##\\s+N[aã]o fazer agora",
+    "secao_pendencias": "^##\\s+Pend"
+  },
+
+  "estado_schema": {
+    "secoes_obrigatorias": ["## Estado", "## Threads abertas", "## Timeline"],
+    "secao_threads": "## Threads abertas",
+    "regex_dono": "(dono|resp\\w*|owner)\\s*[:.]|\\(([A-Z][\\wÀ-ÿ]+(?:\\s+[A-Z][\\wÀ-ÿ]+)*)\\)",
+    "regex_data": "aberta em|\\b\\d{1,2}/\\d{1,2}\\b|\\d{4}-\\d{2}-\\d{2}",
+    "rotulos_metadado": "data|link|fonte|status|autor|participantes|duracao|banca|orgao"
+  },
+
+  "telemetria": {
+    "wilson_z": 1.96,
+    "amostra_pequena_n": 10,
+    "dominio_acerto_min": 70.0,
+    "dominio_n_min": 3,
+    "vigencia_normativa_dias": 180
+  },
+
+  "familias_cognitivas_validas": [
+    "normativa",
+    "quantitativa",
+    "linguagens",
+    "tecnica",
+    "humanas"
+  ],
+
+  "entidades": [
+    {
+      "pasta": "disciplinas",
+      "label": "disciplina",
+      "estado": "estado.md",
+      "eventos": "eventos",
+      "indice_canonico": "disciplinas.md",
+      "exige_skill_disciplina": true,
+      "dias_defasagem_ok": 14
+    },
+    {
+      "pasta": "concursos",
+      "label": "concurso",
+      "estado": "estado.md",
+      "eventos": "eventos",
+      "indice_canonico": "concursos.md",
+      "exige_skill_disciplina": false,
+      "dias_defasagem_ok": 30
+    },
+    {
+      "pasta": "projetos",
+      "label": "projeto",
+      "estado": "estado.md",
+      "eventos": "eventos",
+      "indice_canonico": "projetos.md",
+      "exige_skill_disciplina": false,
+      "dias_defasagem_ok": 14
+    }
+  ],
+
+  "areas_indexadas": ["memory", "pessoal"],
+
+  "tipos_validos": [
+    "indice",
+    "identidade",
+    "prioridades",
+    "aprendizado",
+    "decisao",
+    "diario",
+    "disciplina",
+    "skill_disciplina",
+    "capitulo",
+    "concurso",
+    "edital",
+    "projeto",
+    "evento",
+    "sessao",
+    "recurso",
+    "snapshot",
+    "processo"
+  ],
+
+  "exige_frontmatter": [
+    "disciplinas/",
+    "concursos/",
+    "projetos/",
+    "memory/decisoes/",
+    "memory/diario/"
+  ],
+  "exige_preenchimento": ["/contexto/"],
+  "nome_datado_escopo": ["/eventos/", "/sessoes/", "/simulados/"],
+  "sem_resumo_ok": ["_arquivados", "diario", "snapshots"],
+
+  "ignore_dirs": [
+    ".git",
+    ".tmp",
+    ".obsidian",
+    "node_modules",
+    "__pycache__",
+    "bin",
+    ".agents",
+    ".agent",
+    ".agy",
+    ".antigravity-plugin"
+  ],
+  "docs_de_convencao": ["AGENTS.md", "CONVENCOES.md", "COMO-USAR.md"],
+  "dias_defasagem_ok": 14,
+  "plugins_skills_dirs": [],
+
+  "falsos_positivos": {
+    "_exemplo/caminho/nota.md": {
+      "link_quebrado": ["alvo-que-ja-foi-julgado-como-nao-defeito"],
+      "orfa": true
+    }
+  },
+
+  "public_audit": {
+    "extensoes_bloqueadas": [
+      ".pdf",
+      ".mp4",
+      ".mp3",
+      ".mkv",
+      ".srt",
+      ".apkg",
+      ".docx",
+      ".xlsx",
+      ".csv"
+    ],
+    "caminhos_bloqueados": [
+      "memory/diario/",
+      "memory/SOBRE-MIM.md",
+      ".env"
+    ],
+    "blocklist_local_path": ".tmp/private-audit-blocklist.json"
+  },
+
+  "bench_perguntas": [
+    {
+      "pergunta": "As tres perguntas do teste de aceitacao vao aqui",
+      "termos": ["termo", "outro"]
+    }
+  ]
+}

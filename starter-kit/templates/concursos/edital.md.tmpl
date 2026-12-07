@@ -1,0 +1,43 @@
+---
+tipo: edital
+concurso: {slug}
+status: ativo
+atualizado: AAAA-MM-DD
+data_prova: "desconhecido"
+data_prova_fonte: "edital nao publicado"
+banca: "desconhecido"
+banca_fonte: "edital nao publicado"
+criterio_correcao: "desconhecido"
+criterio_fonte: "edital nao publicado"
+corte_minimo: "desconhecido"
+corte_fonte: "edital nao publicado"
+fases: [objetiva]
+resumo: Contrato DnaConcurso com pesos por pontos, fontes e lacunas de {Concurso}
+relacionados: [[{slug}]]
+lacunas:
+  - "data_prova: edital ainda nao publicado"
+  - "banca: banca organizadora ainda nao definida"
+  - "criterio_correcao: aguardar edital oficial"
+  - "corte_minimo: aguardar edital oficial"
+  - "incidencia: sem provas anteriores carregadas"
+---
+
+# Edital e DnaConcurso: {Concurso}
+
+> Todo numero carrega sua `Fonte`. Sem prova oficial, registrar `desconhecido` e listar em `lacunas:` (`RN-06`, `RN-38`).
+> Soma de `Pct Pontos` deve fechar em `100.0%` (`+- 0.05`) quando todos os pesos forem conhecidos (`doctor #21`).
+
+## Pesos por Pontos (Objetiva)
+
+| Disciplina | Questoes | Peso | Pontos | Pct Pontos | Fonte |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| *(vincular [[slug-disciplina]])* | 0 | 1.0 | 0 | desconhecido | edital nao publicado |
+
+## Etapas Complementares (se houver)
+- *(ex.: discursiva, oral, taf, pratica, titulos - declarar quem faz e criterio de eliminacao)*
+
+## Relacoes Multi-Edital (omitir esta secao se Concurso Unico)
+
+| Topico no Edital | Destino no OS | Relacao | Peso | Evidencia |
+| :--- | :--- | :--- | :---: | :--- |
+| *(ex.: Topico X)* | `disciplinas/slug/chapters/arquivo.md` | equivalencia ou subconjunto | 1.0 ou 0.5 | *(justificativa literal entre os editais)* |

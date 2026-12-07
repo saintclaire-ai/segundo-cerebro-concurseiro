@@ -1,0 +1,20 @@
+---
+name: {capturar}
+description: Captura rapida de uma ideia no inbox, sem triar
+---
+
+> **Modo de Voz (`RN-35`):** Advisor Enxuto (confirmacao em 1 linha).
+
+Capture o que {Nome} trouxe (o texto informado apos o comando) em `inbox/`, sem friccao.
+
+## Passos
+1. Pegue o conteudo informado apos o comando. Se vier vazio, pergunte "o que capturar?".
+2. Se houver prefixo rapido opcional (ex.: `duvida:`, `pessoal:`, `edital:`, `ideia:`), preserve apenas como metadado de texto sem classificar em pasta.
+3. Crie `inbox/AAAA-MM-DD-slug.md` com slug curto derivado da ideia.
+4. Conteudo minimo: a ideia **como foi falada** + a data.
+5. Confirme em uma linha: `capturado em inbox/{arquivo}`. Nada mais.
+
+## Regras (`RN-28`)
+- **Zero triagem:** nao roteie para pastas agora; a triagem acontece exclusivamente no `/{revisar}`.
+- **Nao expanda a ideia** nem gere entregavel.
+- Se a ideia for claramente acionavel em menos de 2 minutos, pergunte se prefere resolver na hora em vez de apenas capturar.

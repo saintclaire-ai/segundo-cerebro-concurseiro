@@ -1,0 +1,76 @@
+# Ficha etica de fontes oficiais (template agnostico - RN-42 e RN-44)
+# Preencha o contato do operador localmente (nunca publique e-mail pessoal em repositorio publico).
+# Status validos: ativa | vetada | manual_apenas | pendente_mapeamento
+
+operador_contato: "seu-email@exemplo.com"
+
+fontes:
+  - id: planalto-legislacao
+    nome: Portal da Legislacao (Planalto)
+    tipo: norma
+    url_base: "https://www.planalto.gov.br/ccivil_03/"
+    robots_verificado: true
+    tos_permite_automacao: true
+    politica_ua: hibrido_mozilla
+    status: ativa
+    notas: "Rota A para normas federais compiladas. Exige Mozilla/5.0 no User-Agent; maioria em cp1252 (excecoes UTF-16 BOM) e ponto de milhar em artigos >= 1.000."
+
+  - id: camara-legin
+    nome: Camara dos Deputados (LEGIN)
+    tipo: norma
+    url_base: "https://www2.camara.leg.br/legin/"
+    robots_verificado: true
+    tos_permite_automacao: true
+    politica_ua: identificado
+    status: ativa
+    notas: "Rota B de contingencia. Em caso de HTTP 504 em normaatualizada HTML, usar fallback .pdf/.doc ou consulta manual."
+
+  - id: lexml-senado
+    nome: LexML Brasil (Senado Federal)
+    tipo: norma
+    url_base: "https://www.lexml.gov.br/"
+    robots_verificado: true
+    tos_permite_automacao: false
+    politica_ua: manual_apenas
+    status: manual_apenas
+    notas: "Rota C protegida por desafio JavaScript real. Nunca tentar contornar; consultar manualmente no navegador ou declarar lacuna."
+
+  - id: stf-sumulas
+    nome: Portal de Sumulas do STF
+    tipo: jurisprudencia
+    url_base: "https://portal.stf.jus.br/"
+    robots_verificado: true
+    tos_permite_automacao: true
+    politica_ua: hibrido_mozilla
+    status: ativa
+    notas: "Exige Mozilla/5.0 no User-Agent (sem ele devolve 403). Indice comum (?base=30) e vinculantes (?base=26)."
+
+  - id: stj-sumulas
+    nome: Coletanea de Sumulas do STJ
+    tipo: jurisprudencia
+    url_base: "https://scon.stj.jus.br/SCON/sumstj/"
+    robots_verificado: true
+    tos_permite_automacao: true
+    politica_ua: identificado
+    status: ativa
+    notas: "Aceita User-Agent identificado honesto e disponibiliza coletanea oficial."
+
+  - id: cebraspe-catalogo
+    nome: Catalogo Publico Cebraspe
+    tipo: banca
+    url_base: "https://apis.cebraspe.org.br/"
+    robots_verificado: true
+    tos_permite_automacao: true
+    politica_ua: identificado
+    status: ativa
+    notas: "Sem login; usar identidade estavel por evento/arquivo (idEvento pode retornar 0 em encerrados)."
+
+  - id: fgv-conhecimento
+    nome: FGV Conhecimento
+    tipo: banca
+    url_base: "https://conhecimento.fgv.br/"
+    robots_verificado: true
+    tos_permite_automacao: false
+    politica_ua: manual_apenas
+    status: vetada
+    notas: "Vetada para coleta automatizada por clausula anti-automacao nos Termos de Uso. Usar exclusivamente consulta manual pelo estudante."

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "segundo-cerebro-concurseiro",
+  "displayName": "Segundo Cérebro Concurseiro",
+  "version": "1.0.0",
+  "description": "Sistema operacional Markdown local-first para qualquer concurso brasileiro: onboarding guiado, skills por disciplina, estudo ativo, auditoria de questões e camada determinística.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Quero configurar meu Segundo Cérebro de estudos com o /setup-concurseiro",
+    "Faça o /raio-x-banca e monte uma sessão de estudo ativa para a matéria de hoje",
+    "Audite uma questão que errei com /auditar-questoes e gere flashcards para o Anki"
+  ],
+  "author": {
+    "name": "Segundo Cerebro Concurseiro Contributors",
+    "url": "https://github.com/segundo-cerebro-concurseiro"
+  },
+  "homepage": "https://github.com/segundo-cerebro-concurseiro/segundo-cerebro-concurseiro",
+  "repository": "https://github.com/segundo-cerebro-concurseiro/segundo-cerebro-concurseiro",
+  "license": "MIT",
+  "keywords": [
+    "concursos",
+    "segundo-cerebro",
+    "estudos",
+    "anki",
+    "markdown",
+    "obsidian",
+    "book-to-skill"
+  ]
+}

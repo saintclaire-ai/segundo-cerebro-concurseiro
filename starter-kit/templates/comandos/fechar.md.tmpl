@@ -1,0 +1,36 @@
+---
+name: {fechar}
+description: Fecha o dia: registra diario, energia, descanso sem culpa, atualiza estados, retroalimenta skills e indexa
+---
+
+> **Modo de Voz (`RN-35`):** Advisor Enxuto. Rapido e de alto sinal: o que voce escrever aqui alimenta o `/{abrir}` de amanha.
+
+## Passos
+
+### 1. Reunir o dia (estudos + vida pessoal)
+- Junte o contexto desta conversa (e de outras sessoes do dia, se aplicavel).
+- Pergunte em **1 linha curta** (opcional): `Energia hoje (1 a 5), horas liquidas ou foi dia de descanso cumprido?`
+- Foque em: o que foi feito ou decidido, eventuais **erros confiantes** (`certeza` + erro) e o que ficou pendente.
+
+### 2. Escrever `memory/diario/AAAA-MM-DD.md`
+- Agrupe **por tema ou projeto** (nao por conversa), deduplicando itens repetidos.
+- Se o dia foi de descanso planejado/necessario, registre como **dia de descanso cumprido** sem tom punitivo (`RN-39`).
+- Formato em `templates/diario.md.tmpl`.
+
+### 3. Propagar o que nao e do diario
+- **Decisao de rumo:** ofereca registrar via `/{decidir}`.
+- **Aprendizado transversal (metodo, tempo, sono):** na 2a ocorrencia, ofereca 1 linha em `memory/aprendizados.md` (`RN-23`).
+- **Entidades tocadas (`disciplinas/`, `concursos/`, `projetos/`):** reescreva agora a camada superior de `estado.md` (`atualizado:`, `## Telemetria`, `Fio da Memoria` e `## Threads abertas`).
+- **Retroalimentacao de skills (`RN-37`):** aplique patches aprovados em `patterns.md` (erros confiantes/distratores) e `cheatsheet.md`.
+- **Alerta imediato de norma revogada (`RN-44`):** se o operador sinalizou mudanca de lei ou norma revogada hoje, marque `status: revogado` na nota afetada imediatamente (o `doctor #23` listara dependentes).
+- **Flashcards TSV:** se houver flashcards gerados na sessao, rode `python bin/brain.py anki-export <caminho> --tag-erro-confiante` para validar e gerar `.tmp/anki-AAAA-MM-DD.tsv`.
+
+### 4. Fechar o indice
+```bash
+python bin/brain.py indexar
+```
+
+## Regras
+- Diario nao e obrigatorio todo dia; dia sem entrada nao quebra o OS (`RN-26`).
+- Se `## Pendencias pra amanha` sair vazia, pergunte antes de gravar assim.
+- Nao inflar: tres bullets verdadeiros valem mais que dez inventados.

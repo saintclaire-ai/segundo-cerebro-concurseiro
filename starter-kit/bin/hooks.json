@@ -1,0 +1,11 @@
+{
+  "os-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python ./scripts/session-start-hook.py",
+        "timeout": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+---
+name: {decidir}
+description: Registra uma decisao de rumo com alternativas, crivo anti-inchaco e o que faria mudar de ideia
+---
+
+> **Modo de Voz (`RN-35`):** Advisor Enxuto.
+
+Registre uma decisao de rumo de {Nome} em `memory/decisoes/`.
+
+## Passos
+1. Entenda a decisao a partir do argumento e da conversa (inclui gatilhos de preparacao como Troca de Marcha pre/pos-edital, entrada ou pausa de certame satelite, troca de material base ou escopo de projeto). Se faltar contexto, faca no maximo 2 ou 3 perguntas curtas.
+2. Se a decisao envolver adicionar nova frente, certame, ferramenta ou feature, preencha o **Crivo Anti-Inchaco (4 criterios)**:
+
+| Criterio | Avaliacao |
+| :--- | :--- |
+| Aderencia ao foco central (0 a 3) | *(preencher)* |
+| Evidencia real de necessidade (0 a 3) | *(preencher)* |
+| Custo de tempo/manutencao (P/M/G) | *(preencher)* |
+| Risco ou friccao introduzida | *(preencher)* |
+
+3. Crie o arquivo fechando o indice no mesmo passo:
+   ```bash
+   python bin/brain.py nota --pasta memory/decisoes --tipo decisao --datado \
+     --titulo "..." --resumo "..." --corpo -
+   ```
+   Estrutura do corpo em `templates/decisao.md.tmpl`.
+4. Confirme e mostre o caminho clicavel do arquivo criado.
+
+## Regras (`RN-22`)
+- So registre o que **muda o rumo** de algo. Tarefa rotineira vai para o diario.
+- **Nao invente alternativas** que nao foram consideradas; se decidiu no feeling, registre honestamente.
+- O campo mais valioso seis meses depois e **"o que faria mudar de ideia"**. Insista nele.
+- **Propagacao multicamada:** se a decisao altera algo presente em varios arquivos (`PRIORIDADES.md`, `concursos/`, roteadores, cronograma), liste todos e ofereca atualizar hoje.
+- **Irretroatividade:** condicoes alteradas nao mudam compromissos ja firmados retroativamente.
+- **Links:** wikilink so para nome unico; arquivo generico usa link relativo; referencia externa vai em texto puro.

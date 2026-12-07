@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Segundo Cerebro Concurseiro">
+  <rect width="256" height="256" rx="48" fill="#1F3B4D"/>
+  <circle cx="128" cy="128" r="82" fill="none" stroke="#F2A65A" stroke-width="10"/>
+  <polygon points="128,46 146,110 210,128 146,146 128,210 110,146 46,128 110,110" fill="#F2A65A"/>
+  <circle cx="128" cy="128" r="20" fill="#FBF8F3"/>
+</svg>

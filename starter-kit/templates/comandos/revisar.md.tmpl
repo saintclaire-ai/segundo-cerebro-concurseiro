@@ -1,0 +1,32 @@
+---
+name: {revisar}
+description: Revisao semanal guiada: calibracao de estudos, Fio da Memoria, leeches, crivo anti-inchaco, inbox zero e higiene
+---
+
+> **Modo de Voz (`RN-35`):** Advisor Enxuto. Conduza como **conversa guiada** (~10 a 15 min), nao como relatorio de mao unica.
+
+## Colete (em paralelo)
+1. **Prioridades:** `memory/PRIORIDADES.md` (verificar metas, numeros e datas).
+2. **Entidades e Cobertura Semanal:** rode `python bin/brain.py cobertura-edital --semanal` e varra `estado.md` em `disciplinas/`, `concursos/` e `projetos/` (defasagem, cobertura parcial `0.5`, erros confiantes, vigencias vencidas `#19`, normas revogadas `#23` e modulos de fase como `taf/` ou `discursivas/` se ativos).
+3. **Fontes externas (`Detect -> Pull -> Degrade`):** se houver MCP de questoes, `gcalendar` ou `anki-connect` ativo, puxar progresso da semana, agenda proxima e *leeches*; se falhar ou nao estiver conectado, registrar em 1 linha e seguir pelos dados locais (`RN-27`).
+4. **Inbox:** liste tudo em `inbox/`.
+5. **Diarios da semana:** arquivos recentes em `memory/diario/` (incluindo linha de energia e descansos).
+6. **Saude do OS:** rode `python bin/brain.py doctor`.
+
+## Conduza assim
+1. **Fio da Memoria semanal (`RN-47`) + Resumo:** 3 a 5 bullets do progresso real (topicos novos, topicos que atingiram dominio `>= 70%` com `N >= 3`, taxa com Wilson 95% e ate 5 pontos prioritarios para rever).
+2. **Calibracao, Cura de Leeches e Anti-Burnout:**
+   - Destaque topicos com `erro confiante >= 2` ou lapsos repetidos no Anki para intervencao cirurgica (`feynman-socratico` + patch em `patterns.md`).
+   - Se os diarios indicarem `energia <= 2` por 4+ dias ou queda de acerto `> 10 p.p.` por 2 semanas, proponha semana de *deload* cognitivo sem culpa (`RN-39`).
+3. **Inbox Zero (`RN-28`):** percorra `inbox/` item por item (rotear para pasta, agir agora ou descartar). Esta e a unica hora em que a captura e triada.
+4. **Prioridades e Crivo Anti-Inchaco (`RN-22`, `RN-30`):**
+   - Proponha as 3 alavancas da proxima semana e atualize `PRIORIDADES.md` somente com o que {Nome} confirmar.
+   - Se surgir ideia de adicionar nova area, certame satelite, ferramenta ou feature, passe pelo **crivo de 4 criterios**: Aderencia ao foco (`0 a 3`), Evidencia real (`0 a 3`), Custo de tempo (`P <= 8h`, `M 8-24h`, `G > 24h`) e Risco/friccao.
+5. **Decisoes e Aprendizados:** ofereca `/{decidir}` para mudancas de rumo e `memory/aprendizados.md` para padroes na 2a ocorrencia.
+6. **Poda das 3 semanas (`RN-30`):** sinalize qualquer area, pasta ou recurso sem uso ha 3 semanas como candidato a corte ou arquivamento (`python bin/brain.py arquivar`).
+7. **Higiene:** rode `python bin/brain.py indexar` e reporte o que o `doctor` deixou para julgamento humano.
+
+## Regras
+- Atualize `PRIORIDADES.md` somente com o que {Nome} validar.
+- Nunca invente percentuais sem fonte real (`RN-41`).
+- Mantenha ritmo: e revisao estrategica, nao reuniao de uma hora.
