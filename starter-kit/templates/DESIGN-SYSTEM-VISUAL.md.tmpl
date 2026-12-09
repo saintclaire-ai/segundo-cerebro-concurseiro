@@ -1,0 +1,45 @@
+---
+tipo: recurso
+titulo: "Design System Canônico e Regramento de Apresentação Visual ({NOME DO OS})"
+versao: "2.0"
+status: "Canônico"
+atualizado: AAAA-MM-DD
+escopo: "Todos os artefatos visuais HTML/SPA e briefings Markdown de {NOME DO OS}"
+resumo: Regramento oficial de apresentação visual cobrindo arquitetura de informação, tokens WCAG 2.1 AA+, padrões de interação, telemetria RN-41 e compatibilidade offline
+---
+
+# Regramento Oficial de Apresentação Visual ({NOME DO OS})
+
+Este documento define as normas obrigatórias para qualquer interface visual (HTML/SPA, overrides de navegador) ou relatório estruturado (Markdown) gerado neste OS.
+
+---
+
+## 1. Arquitetura de Informação e Carga Cognitiva
+
+1. **Casa Canônica Única:** não clonar a mesma faixa de KPIs entre abas distintas.
+2. **Cabeçalho em 3 Zonas Calmas:** identidade + status + seletor de modo à esquerda; marco/meta estático sob demanda (`Faltam Xd`); 1 ação utilitária (`Recarregar` online ou `Exportar` offline).
+3. **Máximo de 4 KPIs Puros:** 1 métrica-âncora + 1 sublinha objetiva por card.
+4. **Teto de Camadas por Card (4 a 5 camadas):** chip + exceções + micro-selo; título em até 2 linhas; contexto temporal + execução; rodapé com método/status e 1 CTA discreto.
+5. **Divulgação Progressiva:** detalhes, checklists, notas extensas e edição residem em Gaveta Lateral (`Side Drawer`) ou `<details>`.
+6. **Alertas Apenas para Exceções:** não exibir selos verdes `OK` em massa; destacar somente desvios acionáveis (`PROXIMO`, `RADAR`, `IC < 70%`, `amostra pequena`).
+7. **Sem Elementos Ansiogênicos:** proibido cronômetro regressivo pulsante ou relógio periódico de 1 segundo.
+
+---
+
+## 2. Tokens, Contraste WCAG 2.1 AA+ e Higiene Tipográfica
+
+1. **Fonte Única:** herdar tokens e componentes de `bin/tema_visual.py` (contraste `>= 4,5:1` em texto normal, inclusive estados `is-done` e `is-out-mode` via tokens dedicados, nunca `opacity` degradante).
+2. **Chips Validados:** toda nova cor de disciplina deve passar por `criar_chip_validado()` / `calcular_contraste_wcag()` com contraste `>= 4,5:1` (paleta base por família cognitiva `>= 5,0:1`).
+3. **Faixas de Desempenho (Trava 70%):** `< 70%` (`.acc-red`), `70% a 80%` (`.acc-yellow`), `81% a 100%` (`.acc-green`).
+4. **Tipografia:** `Outfit` (títulos, chips, botões, KPIs) + `DM Sans` (corpo e tabelas, fallback de sistema offline) + `font-variant-numeric: tabular-nums` em números.
+5. **Higiene:** zero travessão longo (`U+2014`) e zero caracteres ASCII box-drawing (`U+2500..U+257F`).
+
+---
+
+## 3. Interação, Acessibilidade e Telemetria Honesta (`RN-41`)
+
+- **Sem interativos aninhados (WCAG 4.1.2):** usar `<button type="button" class="task-title-btn">` no título do card em vez de `role="button"` no contêiner.
+- **Segurança de eventos:** usar atributos `data-*` + delegação (`addEventListener`); nunca interpolar strings arbitrárias em `onclick="..."`.
+- **Acessibilidade:** `:focus-visible` (`2px solid var(--forest)`), focus trap (`Tab`/`Shift+Tab`) em gavetas/modais, ARIA completo nas abas da gaveta e grids `minmax(min(Xpx, 100%), 1fr)`.
+- **Telemetria `RN-41`:** média ponderada + tamanho de amostra `N` + Intervalo de Wilson 95% (`bin/brain.py`) + selo `amostra pequena` sempre que `N < 10`.
+- **Offline e namespace:** funcionamento 100% via `file://`, chaves `localStorage` no namespace `{os_slug}_v2_*`, timestamps em hora local (`formatLocalIsoNow`) e janelas de semana dinâmicas (`getIsoWeekBounds`).

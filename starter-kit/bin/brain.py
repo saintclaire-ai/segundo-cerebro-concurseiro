@@ -2590,6 +2590,7 @@ class Brain:
             sk_bin.mkdir(parents=True, exist_ok=True)
             for src_b, dst_nome in (
                 ("brain.py", "brain.py"),
+                ("tema_visual.py", "tema_visual.py"),
                 ("session-start.py", "session-start.py"),
                 ("session-start-hook.py", "session-start-hook.py"),
                 ("hooks.json", "hooks.json"),

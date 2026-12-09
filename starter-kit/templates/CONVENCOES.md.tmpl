@@ -98,3 +98,13 @@ Em nota de contexto, decisão ou conteúdo, quando fizer sentido:
 - [[nota-a]]: por quê
 - [texto](caminho/nota-b.md)
 ```
+
+## 7. Apresentação Visual Canônica (HTML/SPA e Relatórios Markdown)
+
+Quando este OS gerar painéis HTML, overrides CSS ou briefings estruturados, seguir o regramento
+canônico de `DESIGN-SYSTEM-VISUAL.md` (instanciado a partir de `templates/DESIGN-SYSTEM-VISUAL.md.tmpl`)
+e herdar tokens/componentes de `bin/tema_visual.py`:
+- Contraste WCAG 2.1 AA+ (`>= 4,5:1` sem `opacity` degradante em estados concluídos/fora do modo);
+- Zero travessão longo (`U+2014`), zero caracteres ASCII box-drawing (`U+2500..U+257F`) e zero cronômetro periódico ansiogênico;
+- Sem interativos aninhados (WCAG 4.1.2), delegação de eventos via `data-*` (sem strings em `onclick`), `:focus-visible`, `tabular-nums` e grids `minmax(min(Xpx, 100%), 1fr)`;
+- Telemetria visual honesta (`RN-41`): média ponderada, `N`, Intervalo de Wilson 95% e selo `amostra pequena` sempre que `N < 10`.

@@ -40,3 +40,4 @@ description: >
 - Rejeitar flashcards nao-atomicos (pedindo 4+ itens de uma vez ou frente > 220 caracteres).
 - Remover toda marcacao `**` do payload TSV.
 - Bloquear qualquer mnemonico sem **Pergunta-Ancora** explicita.
+- **Higiene visual e telemetria honesta (Design System Canonico):** manter `0` travessao longo (`U+2014`), `0` caracteres ASCII box-drawing (`U+2500..U+257F`), tabelas GFM nativas nos Modulos 1 e 2 e telemetria `RN-41` (`N`, Wilson 95%, `amostra pequena` se `N < 10`) ao atualizar `estado.md`.

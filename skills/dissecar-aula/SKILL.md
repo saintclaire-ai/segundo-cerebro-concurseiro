@@ -35,3 +35,4 @@ description: >
 - **Proibido usar fontes secundarias em `## Fontes` (`RN-44`):** blogs, sites de noticias ou resumos nao provam texto normativo (doutrina entra somente em `## Bibliografia`).
 - **`status: bloqueado`:** em `--primaria`, se todas as rotas oficiais falharem ou estiverem bloqueadas (ex.: desafio JS no LexML ou HTTP 504 sem fallback), emitir nota com `status: bloqueado`, corpo vazio e `lacunas:` detalhadas. Nunca preencher com chute plausivel.
 - Sem fonte fornecida para norma local ou especificacao tecnica ausente no OS, parar e pedir a fonte antes de redigir.
+- **Higiene visual e telemetria honesta (Design System Canonico):** manter `0` travessao longo (`U+2014`), `0` caracteres ASCII box-drawing (`U+2500..U+257F`), tabelas GFM nativas, divulgacao progressiva via `<details>` no modo `--relatorio`, e sinalizacao `RN-41` (`N`, Wilson 95%, `amostra pequena` se `N < 10`) quando exibir metricas.

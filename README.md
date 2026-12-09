@@ -43,9 +43,10 @@ Veja o passo a passo completo em [docs/01-guia-adocao-3-niveis.md](docs/01-guia-
   `estudo-multimodal`.
 - **Tríade de Subagentes (`agents/`):** `examinador-socratico` (*read-only*),
   `curador-deterministico` e `estrategista-edital` (*read-only*).
-- **Camada Determinística (`starter-kit/bin/brain.py`, Python 3 stdlib pura):** 24 checagens no
+- **Camada Determinística (`starter-kit/bin/brain.py` + `tema_visual.py`, Python 3 stdlib pura):** 24 checagens no
   `doctor`, `indexar`, `nota`, `arquivar`, `refatorar-links`, `anki-export`, `cobertura-edital`
-  (com `--semanal`), `simular-edital`, `importar-telemetria` (CSV/JSON) e `bench`.
+  (com `--semanal`), `simular-edital`, `importar-telemetria` (CSV/JSON), `bench` e núcleo visual
+  agnóstico WCAG 2.1 AA+ (`tema_visual.py` com validador de contraste e helpers JS offline).
 
 ## Documentação e Exemplos Neutros
 
@@ -53,6 +54,7 @@ Veja o passo a passo completo em [docs/01-guia-adocao-3-niveis.md](docs/01-guia-
 - [Método de Estudo Ativo e Protocolos](docs/02-metodo-estudo-ativo.md)
 - [Compliance Legal, Privacidade e Fontes Oficiais](docs/03-compliance-e-privacidade.md)
 - [Portabilidade para Obsidian, Claude Code, Gemini CLI e ChatGPT](docs/04-portabilidade-outras-ias.md)
+- [Design System Canônico e Apresentação Visual (WCAG 2.1 AA+)](docs/05-design-system-visual.md)
 - [Exemplos Neutros de Perfis Diversos](starter-kit/exemplos-neutros/)
 - [Packs Comunitários Abertos (Zero Copyright)](packs/README.md)
 
